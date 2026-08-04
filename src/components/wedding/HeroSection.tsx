@@ -44,7 +44,7 @@ const HeroSection = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.2, delay: 0.4 }}
         >
-          <span className="block">Nadee</span>
+          <span className="block">Deshan</span>
           <motion.span 
             className="block text-2xl md:text-4xl font-body italic wedding-gold-text my-4 md:my-6"
             initial={{ opacity: 0, scale: 0.8 }}
@@ -53,7 +53,7 @@ const HeroSection = () => {
           >
             &amp;
           </motion.span>
-          <span className="block">Deshan</span>
+          <span className="block">Nadee</span>
         </motion.h1>
 
         <motion.div

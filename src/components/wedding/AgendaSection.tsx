@@ -1,12 +1,11 @@
 import { motion } from "framer-motion";
 
 const events = [
-  { time: "9:00 AM", title: "Guest Arrival", description: "Welcome drinks & light bites in the garden courtyard" },
-  { time: "10:00 AM", title: "Poruwa Ceremony", description: "Exchange of Rings beneath the grand floral arch" },
-  { time: "11:00 AM", title: "Cocktail Hour", description: "Celebrate with craft cocktails & hors d'oeuvres" },
-  { time: "12:30 PM", title: "Lunch", description: "Delicious Sri Lankan cuisine served in the garden" },
-  { time: "2:30 PM", title: "Dance Floor Opens", description: "The couple's first dance followed by cake cutting" },
-  { time: "3:30 PM", title: "Couple Leaves", description: "Ceremony concludes with the couple's departure" },
+  { time: "9:00 AM", title: "Guest Arrival", description: "" },
+  { time: "10:00 AM", title: "Poruwa Ceremony", description: "" },
+  { time: "12:30 PM", title: "Lunch", description: "" },
+  { time: "2:30 PM", title: "Dance Floor Opens", description: "" },
+  { time: "4:00 PM", title: "Couple Leaves", description: "" },
 ];
 
 const AgendaSection = () => {

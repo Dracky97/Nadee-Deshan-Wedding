@@ -104,8 +104,8 @@ const DetailsSection = () => {
               {/* Header */}
               <div className="flex items-center justify-between px-6 py-4 border-b border-border/30">
                 <div>
-                  <h3 className="font-display text-xl tracking-wide">Hotel Refresh Blue</h3>
-                  <p className="font-sans text-xs text-muted-foreground mt-1">Hikkaduwa</p>
+                  <h3 className="font-display text-xl tracking-wide">The Marigold Hotel</h3>
+                  <p className="font-sans text-xs text-muted-foreground mt-1">Gampola</p>
                 </div>
                 <button
                   onClick={() => setShowMap(false)}
