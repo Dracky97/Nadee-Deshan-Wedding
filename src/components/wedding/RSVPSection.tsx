@@ -40,7 +40,9 @@ const RSVPSection = () => {
         method: 'POST',
         mode: 'no-cors', // Required for Google Apps Script
         headers: {
-          'Content-Type': 'application/json',
+          // no-cors only permits safelisted values; application/json would be
+          // stripped by the browser. The script parses the raw body either way.
+          'Content-Type': 'text/plain;charset=utf-8',
         },
         body: JSON.stringify(formData),
       });
