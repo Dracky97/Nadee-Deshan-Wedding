@@ -57,9 +57,21 @@ function setupSheet() {
  */
 function doPost(e) {
   try {
-    // Parse the incoming data
-    const data = JSON.parse(e.postData.contents);
-    
+    // Parse the incoming data.
+    // The form posts a JSON body, so the payload arrives in e.postData.contents.
+    // e.parameter is only populated for form-encoded posts, so fall back to it
+    // in case the request is ever sent that way.
+    let data = {};
+    if (e && e.postData && e.postData.contents) {
+      try {
+        data = JSON.parse(e.postData.contents);
+      } catch (parseError) {
+        data = e.parameter || {};
+      }
+    } else if (e && e.parameter) {
+      data = e.parameter;
+    }
+
     // Validate required fields
     if (!data.name || !data.phone || !data.attending) {
       return ContentService
@@ -82,7 +94,7 @@ function doPost(e) {
       data.attending,
       data.attending === 'yes' ? (data.guests || '1') : 'N/A',
       data.message || '',
-      e.parameter.userip || 'Unknown'
+      (e.parameter && e.parameter.userip) || 'Unknown'
     ];
     
     // Append the data to the sheet
