@@ -1,15 +1,14 @@
 import { motion } from "framer-motion";
-import galleryVenue from "@/assets/gallery-venue.png";
-import galleryTable from "@/assets/gallery-table.png";
-import galleryCouple from "@/assets/gallery-couple.png";
-import galleryPoruwa from "@/assets/gallery-Poruwa.png";
+import gallery1 from "@/assets/Gallery-1.jpg";
+import gallery2 from "@/assets/Gallery-2.jpg";
+import gallery3 from "@/assets/Gallery-3.jpg";
+import gallery4 from "@/assets/Gallery-4.jpg";
 
 const images = [
-  { src: galleryCouple, alt: "The couple at sunset", span: "md:col-span-2 md:row-span-2" },
-  { src: galleryVenue, alt: "Wedding venue", span: "" },
-  { src: galleryPoruwa, alt: "Poruwa ceremony", span: "" },
-  { src: galleryTable, alt: "Table setting", span: "" },
-
+  { src: gallery1, alt: "Gallery photo 1", span: "md:col-span-2 md:row-span-2" },
+  { src: gallery2, alt: "Gallery photo 2", span: "" },
+  { src: gallery3, alt: "Gallery photo 3", span: "" },
+  { src: gallery4, alt: "Gallery photo 4", span: "" },
 ];
 
 const GallerySection = () => {

@@ -2,6 +2,13 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { toast } from "sonner";
 
+// Google Apps Script Web App endpoint. This is deployed with "Anyone" access,
+// so it is a public endpoint, not a secret. It is hardcoded as a fallback
+// because VITE_* vars are inlined at build time -- if the build host (Vercel)
+// has no .env, the variable is undefined and RSVPs go nowhere.
+const DEFAULT_SHEETS_URL =
+  "https://script.google.com/macros/s/AKfycbwmv-Pje-yGAoPSd2K1BHgflOCyk2U7-RpGaEAd-KuMPLzBvemnv1nhSvM0dTZ0M1Zbeg/exec";
+
 const RSVPSection = () => {
   const [formData, setFormData] = useState({
     name: "",
@@ -23,17 +30,12 @@ const RSVPSection = () => {
     setIsSubmitting(true);
 
     try {
-      // Get the Google Sheets URL from environment variables
-      const googleSheetsUrl = import.meta.env.VITE_GOOGLE_SHEETS_URL;
-
-      if (!googleSheetsUrl || googleSheetsUrl.includes('YOUR_DEPLOYMENT_ID')) {
-        // Fallback: Show success message but log warning
-        console.warn('Google Sheets URL not configured. RSVP data not saved to spreadsheet.');
-        toast.success("Thank you for your RSVP! We can't wait to celebrate with you.");
-        setFormData({ name: "", phone: "", guests: "1", attending: "", message: "" });
-        setIsSubmitting(false);
-        return;
-      }
+      // Env var wins (lets a deploy point at a different sheet), but fall back
+      // to the baked-in endpoint so a missing .env at build time can't silently
+      // drop responses.
+      const envUrl = import.meta.env.VITE_GOOGLE_SHEETS_URL;
+      const googleSheetsUrl =
+        envUrl && !envUrl.includes('YOUR_DEPLOYMENT_ID') ? envUrl : DEFAULT_SHEETS_URL;
 
       // Send data to Google Sheets
       await fetch(googleSheetsUrl, {
@@ -50,8 +52,8 @@ const RSVPSection = () => {
       // Note: With no-cors mode, we can't read the response
       // We assume success if no error is thrown
       toast.success("Thank you for your RSVP! We can't wait to celebrate with you.");
-        setFormData({ name: "", phone: "", guests: "1", attending: "", message: "" });
-      
+      setFormData({ name: "", phone: "", guests: "1", attending: "", message: "" });
+
     } catch (error) {
       console.error('Error submitting RSVP:', error);
       toast.error("There was an error submitting your RSVP. Please try again.");
